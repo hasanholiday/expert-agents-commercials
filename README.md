@@ -1,23 +1,34 @@
 # Expert Agents Commercials
 
-Vertical (1080x1920) video ads for Expert Agents, built with [Remotion](https://www.remotion.dev).
+Cinematic vertical (1080x1920) video ads for Expert Agents, built with [Remotion](https://www.remotion.dev).
+Brand assets (logo, colors, fonts, robot photos) come from expertagents.world.
 
 ## Change the ad (no coding)
 1. Open `src/config.ts` and click the pencil icon.
-2. Change the words, colors, or scene lengths (in seconds).
+2. Change the words, colors, images, or scene lengths (seconds).
 3. Click **Commit changes**.
 
 ## Get the MP4
 Every commit renders a new video automatically:
-**Actions** tab → latest **Render video** run → **Artifacts** → download **videos**.
-
+**Actions** → latest **Render video** run → **Artifacts** → download **videos**.
 To render without changing anything: **Actions** → **Render video** → **Run workflow**.
 
-## Add music
-Upload an MP3 to `public/music.mp3`, then in `src/Commercial.tsx` change `USE_MUSIC = false` to `true`.
+## What's where
+| File | What it controls |
+|---|---|
+| `src/config.ts` | All words, colors, images, scene lengths, sound on/off |
+| `src/scenes/Scenes.tsx` | The 7 scenes (cold open, problem, turn, hero, roles, unison, logo) |
+| `src/components/cinema.tsx` | Film grain, vignette, light streaks, particles, camera moves, text reveals |
+| `src/components/Logo.tsx` | The animated EA logo (real vector paths from the website) |
+| `src/Commercial.tsx` | Scene order and sound-effect timing |
+| `public/images/` | Robot photos |
+| `public/sfx/` | Original sound design (regenerate with `python3 tools/make-sfx.py`) |
+
+## Swap in licensed music
+Replace `public/sfx/drone.mp3` with your own track (same name). Use music you have rights to.
 
 ## Edit with AI (Bolt)
-Import this repo into bolt.new and prompt changes. Keep all text and colors in `src/config.ts`.
+Import this repo into bolt.new and prompt changes. Keep text and colors in `src/config.ts`.
 
 ## Run on a computer
 ```bash

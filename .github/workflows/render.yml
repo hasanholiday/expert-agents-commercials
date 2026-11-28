@@ -30,7 +30,7 @@ jobs:
             npx remotion render "$id" "out/$id.mp4"
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: videos
           path: out/*.mp4
