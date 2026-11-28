@@ -1,0 +1,31 @@
+name: Render video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Render every commercial
+        run: |
+          mkdir -p out
+          for id in $(npx remotion compositions --quiet); do
+            npx remotion render "$id" "out/$id.mp4"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: out/*.mp4
