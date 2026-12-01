@@ -20,7 +20,7 @@ import {AnimatedLogo} from '../components/Logo';
 // =====================================================================
 // Shared: 3D phone with lock screen
 // =====================================================================
-const Phone: React.FC<{
+export const Phone: React.FC<{
   time: string;
   ampm?: string;
   danger?: boolean;
